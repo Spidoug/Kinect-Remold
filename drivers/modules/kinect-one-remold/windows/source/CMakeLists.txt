@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.20)
+file(STRINGS "../../../../../VERSION" REMOLD_RELEASE LIMIT_COUNT 1)
+project(KinectOneRemold VERSION "${REMOLD_RELEASE}" LANGUAGES CXX RC)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(KinectOneRemoldService KinectOneRemold.cpp ../../../../Version.rc)
+set_source_files_properties(../../../../Version.rc PROPERTIES COMPILE_DEFINITIONS
+  "REMOLD_MAJOR=${PROJECT_VERSION_MAJOR};REMOLD_MINOR=${PROJECT_VERSION_MINOR};REMOLD_RELEASE=\"${PROJECT_VERSION}\";REMOLD_COMPONENT=\"KinectOneRemoldService\";REMOLD_FILENAME=\"KinectOneRemoldService.exe\"")
+target_include_directories(KinectOneRemoldService PRIVATE ../../shared)
+target_compile_definitions(KinectOneRemoldService PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
+target_link_libraries(KinectOneRemoldService PRIVATE winusb setupapi cfgmgr32 advapi32)
