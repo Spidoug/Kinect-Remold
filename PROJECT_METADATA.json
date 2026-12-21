@@ -1,0 +1,10 @@
+{
+  "name": "Kinect Remold",
+  "version": 1.0,
+  "release": 1,
+  "version_visibility": "metadata-only",
+  "platforms": [
+    "Windows",
+    "Linux"
+  ]
+}
