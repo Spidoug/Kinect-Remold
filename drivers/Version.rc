@@ -1,0 +1,33 @@
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION REMOLD_MAJOR,REMOLD_MINOR,0,0
+ PRODUCTVERSION REMOLD_MAJOR,REMOLD_MINOR,0,0
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0
+ FILEOS VOS_NT_WINDOWS32
+#ifdef REMOLD_DLL
+ FILETYPE VFT_DLL
+#else
+ FILETYPE VFT_APP
+#endif
+ FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName", "Douglas Santana"
+            VALUE "FileDescription", REMOLD_COMPONENT
+            VALUE "FileVersion", REMOLD_RELEASE
+            VALUE "InternalName", REMOLD_COMPONENT
+            VALUE "OriginalFilename", REMOLD_FILENAME
+            VALUE "ProductName", "Kinect Remold"
+            VALUE "ProductVersion", REMOLD_RELEASE
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
